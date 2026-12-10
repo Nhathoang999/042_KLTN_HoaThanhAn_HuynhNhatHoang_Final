@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pi Fall Detection</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-root" id="appRoot">
+  <header class="navbar">
+    <div class="brand-group">
+      <div>
+        <h1>Pi Edge AI Fall Detection</h1>
+        <p>Giám sát và phát hiện té ngã thời gian thực qua mạng LAN</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="conn-pill connecting" id="connection"><span class="dot" id="dot"></span><span id="connectionText">Đang kết nối Pi...</span></div>
+      <div class="alert-badge safe" id="alertBadge">HỆ THỐNG AN TOÀN</div>
+      <time id="clock">--:--:--</time>
+    </div>
+  </header>
+  <main class="dashboard-grid">
+    <section class="video-card">
+      <div class="video-header">
+        <div class="video-meta"><span class="live-indicator"><span class="blink-dot"></span> LIVE STREAM</span><span class="source-pill">USB Camera trên Raspberry Pi</span></div>
+        <div class="confidence-mini">Xác suất té: <strong id="probTop">--</strong></div>
+      </div>
+      <div class="video-viewport">
+        <img id="stream" alt="Luồng camera từ Raspberry Pi">
+        <div class="stream-loading" id="streamLoading"><span class="spinner"></span><strong>Đang chờ luồng camera từ Pi...</strong><small>Kiểm tra USB camera và dịch vụ fall-detection-pi</small></div>
+        <div class="stream-note">MediaPipe Pose 33 điểm · mô hình AI dùng 17 khớp</div>
+      </div>
+      <div class="confidence-footer">
+        <div><span id="thresholdLabel">Ngưỡng cảnh báo: --</span><span id="probLabel">Xác suất té ngã: --</span></div>
+        <progress class="progress-meter safe" id="progress" max="100" value="0" aria-label="Xác suất té ngã"></progress>
+      </div>
+    </section>
+    <aside class="controls-sidebar">
+      <section class="card">
+        <h2>Thông Tin Hệ Thống</h2>
+        <dl>
+          <dt>Runtime</dt><dd id="state">--</dd>
+          <dt>Kết luận</dt><dd id="label">--</dd>
+          <dt>Xác suất té</dt><dd id="prob">--</dd>
+          <dt>Ngưỡng</dt><dd id="threshold">--</dd>
+          <dt>Khung xương</dt><dd id="joints">--</dd>
+          <dt>Góc thân</dt><dd id="angle">--</dd>
+          <dt>Camera / Web</dt><dd id="captureFps">--</dd>
+          <dt>Tốc độ AI</dt><dd id="fps">--</dd>
+          <dt>Định dạng camera</dt><dd id="cameraFormat">--</dd>
+          <dt>Cửa sổ thời gian</dt><dd id="temporal">--</dd>
+          <dt>Model</dt><dd id="model">--</dd>
+        </dl>
+      </section>
+      <section class="card">
+        <div class="card-title"><h2>Kênh Cảnh Báo</h2><span class="server-only">Backend tự động gửi</span></div>
+        <div id="channels"></div>
+      </section>
+      <section class="card">
+        <h2>Nhật Ký Cảnh Báo</h2>
+        <div id="events" class="events">Chưa có sự kiện.</div>
+      </section>
+    </aside>
+  </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+websockets
+opencv-python
+mediapipe
+ai-edge-litert
+RPi.GPIO; platform_system == "Linux"
+python-multipart
+edge-tts
+pygame
+winsdk
+
+python-dotenv
+requests

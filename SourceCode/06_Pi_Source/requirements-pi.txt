@@ -1,0 +1,17 @@
+# Validated target: Raspberry Pi OS Lite Bookworm 64-bit, Python 3.11.
+# MediaPipe itself is installed separately with --no-deps in install.sh because
+# its optional GenAI dependency jaxlib has no PyPI Linux aarch64 wheel.
+numpy==1.26.4
+absl-py==2.1.0
+attrs==24.2.0
+flatbuffers==24.3.25
+matplotlib==3.9.4
+python-dateutil==2.9.0.post0
+opencv-contrib-python==4.10.0.84
+protobuf==4.25.8
+ai-edge-litert==1.4.0
+fastapi==0.115.12
+uvicorn==0.34.2
+python-dotenv==1.1.0
+requests==2.32.3
+gpiozero==2.0.1
