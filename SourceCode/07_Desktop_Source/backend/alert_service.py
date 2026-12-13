@@ -1,6 +1,6 @@
 """Outbound fall alerts: local evidence, Telegram, email, and Blynk.
 
-All services are optional and configured from ``ver4/.env``.  A delivery
+All services are optional and configured from ``07_Desktop_Source/.env``.  A delivery
 failure never interrupts realtime inference or the dashboard stream.
 """
 from __future__ import annotations

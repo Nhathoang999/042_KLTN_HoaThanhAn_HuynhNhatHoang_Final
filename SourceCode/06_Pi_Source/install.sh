@@ -18,7 +18,7 @@ fi
 
 PY_MINOR="$($PYTHON_BIN -c 'import sys; print(sys.version_info.minor)')"
 if (( PY_MINOR < 10 || PY_MINOR > 12 )); then
-  echo "ERROR: MediaPipe ARM64 wheel supports Python 3.10-3.12; Bookworm Python 3.11 is recommended." >&2
+  echo "ERROR: MediaPipe ARM64 wheel supports Python 3.10-3.12 (found 3.${PY_MINOR}). On Raspberry Pi OS trixie install Python 3.11 and run: sudo PYTHON_BIN=/path/to/python3.11 bash install.sh" >&2
   exit 1
 fi
 

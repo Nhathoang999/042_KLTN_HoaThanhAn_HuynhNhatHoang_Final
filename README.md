@@ -9,7 +9,7 @@ Repository lưu trữ toàn bộ mã nguồn, dữ liệu đã tiền xử lý, 
 
 ## Tổng quan kiến trúc
 
-Hệ thống nhận đầu vào từ camera (USB webcam / dữ liệu UP-Fall Camera 2), trích xuất khung xương bằng **MediaPipe Pose** (33 điểm → ánh xạ 17 điểm, cửa sổ 30 khung hình), sau đó đưa qua mô hình **PMG-Transformer (PMG-TFNet)** dạng TFLite để phân loại té ngã và kích hoạt cảnh báo (Dashboard web, Telegram, Gmail, Blynk, tùy chọn còi GPIO trên Raspberry Pi).
+Hệ thống nhận đầu vào từ camera (USB webcam / dữ liệu UP-Fall Camera 2), trích xuất khung xương bằng **MediaPipe Pose** (33 điểm → ánh xạ 17 điểm, cửa sổ 30 khung hình), sau đó đưa qua mô hình **PMG-TFNet** (trong báo cáo còn gọi là mô hình lai PMG–Transformer) dạng TFLite để phân loại té ngã và kích hoạt cảnh báo (Dashboard web, Telegram, Gmail, Blynk, tùy chọn còi GPIO trên Raspberry Pi).
 
 ```text
 Camera USB / Video
@@ -35,7 +35,7 @@ Camera USB / Video
     │   ├── class_weight.json
     │   └── dataset_summary.csv / trial_preprocessing_report.csv
     ├── 02_LSTM_NoAugment/              # Mô hình baseline LSTM (không augment)
-    │   ├── train-upfall-no-lmst.ipynb
+    │   ├── train-upfall-no-lstm.ipynb
     │   └── upfall_lstm_baseline_LOCAL_DEPLOY.zip
     ├── 03_Transformer_NoAugment/       # Mô hình baseline Transformer (không augment)
     │   ├── train-upfall-no-trans.ipynb
@@ -72,7 +72,7 @@ Xem chi tiết tại [`SourceCode/07_Desktop_Source/README.md`](./SourceCode/07_
 
 Xem hướng dẫn đầy đủ tại [`SourceCode/06_Pi_Source/README.md`](./SourceCode/06_Pi_Source/README.md).
 
-- **Yêu cầu**: Raspberry Pi 4 Model B hoặc Pi 5, hệ điều hành **Raspberry Pi OS Lite Bookworm 64-bit (`aarch64`)**, Python 3.11, USB webcam UVC.
+- **Yêu cầu**: Raspberry Pi 4 Model B hoặc Pi 5, **Raspberry Pi OS 64-bit (`aarch64`)**, Python 3.10–3.12 (thiết bị thử nghiệm: Debian 13 "trixie" + Python 3.11; xem README của Pi nếu dùng trixie), USB webcam UVC.
 - Sao chép thư mục `SourceCode/06_Pi_Source/` lên Raspberry Pi, sau đó cài đặt và khởi chạy service:
 
 ```bash

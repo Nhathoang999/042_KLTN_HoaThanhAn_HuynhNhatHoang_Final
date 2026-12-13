@@ -1,4 +1,5 @@
-# Validated target: Raspberry Pi OS Lite Bookworm 64-bit, Python 3.11.
+# Validated target: Raspberry Pi 4, Raspberry Pi OS 64-bit (Debian 13 trixie), Python 3.11.
+# Bookworm ships Python 3.11; on trixie install Python 3.11 and pass PYTHON_BIN to install.sh.
 # MediaPipe itself is installed separately with --no-deps in install.sh because
 # its optional GenAI dependency jaxlib has no PyPI Linux aarch64 wheel.
 numpy==1.26.4
