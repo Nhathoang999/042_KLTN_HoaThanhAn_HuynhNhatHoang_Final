@@ -15,7 +15,8 @@ Pi luôn xử lý AI, kể cả khi chưa có máy tính mở dashboard. Máy t�
 ## 1. Phần cứng và hệ điều hành
 
 - Thiết bị thử nghiệm của khóa luận: Raspberry Pi 4 Model B. Pi 5 (RAM 4 GB trở lên) là khuyến nghị nếu cần FPS cao hơn.
-- Raspberry Pi OS Lite **Bookworm 64-bit** (aarch64), Python 3.11.
+- Raspberry Pi OS 64-bit (aarch64), Python 3.10–3.12. Thiết bị thử nghiệm của khóa luận chạy Raspberry Pi OS 64-bit bản **Debian 13 "trixie"** với Python 3.11 (Bảng 3.12 của báo cáo).
+- Bản **Bookworm** có sẵn Python 3.11. Bản **trixie** mặc định dùng Python 3.13, nên cần cài thêm Python 3.11 rồi chỉ cho installer dùng bản đó, ví dụ `sudo PYTHON_BIN=/duong/dan/python3.11 bash install.sh`.
 - USB webcam UVC cắm trực tiếp vào Pi; nguồn Pi phải đủ dòng.
 - PC và Pi ở cùng LAN, router không bật AP/client isolation.
 
@@ -23,10 +24,11 @@ Không dùng Raspberry Pi OS 32-bit. MediaPipe Python ARM64 hiện chỉ có whe
 
 ## 2. Chép source từ Windows sang Pi
 
-Trong PowerShell trên máy tính, thay `pi-user` và IP:
+Trong PowerShell, đứng ở thư mục gốc của repo, thay `pi-user` và IP:
 
 ```powershell
-scp -r "E:\Du_Lieu_Hoc\KLTN\edge-fall-detection-system\ver4\pi_source" pi-user@192.168.1.50:/home/pi-user/
+ssh pi-user@192.168.1.50 "mkdir -p ~/projects"
+scp -r ".\SourceCode\06_Pi_Source" pi-user@192.168.1.50:~/projects/fall_detection
 ```
 
 SSH vào Pi rồi chạy:
